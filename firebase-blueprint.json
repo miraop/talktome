@@ -1,0 +1,476 @@
+{
+  "entities": {
+    "CreatorProfile": {
+      "title": "CreatorProfile",
+      "description": "Public profile, availability, and call control settings for the platform creator.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "headline": { "type": "string", "maxLength": 120 },
+        "subheadline": { "type": "string", "maxLength": 180 },
+        "aboutMe": { "type": "string", "maxLength": 1500 },
+        "personalIntro": { "type": "string", "maxLength": 1000 },
+        "avatarUrl": { "type": "string", "maxLength": 2048 },
+        "coverUrl": { "type": "string", "maxLength": 2048 },
+        "isOnline": { "type": "boolean" },
+        "isVerified": { "type": "boolean" },
+        "is18Plus": { "type": "boolean" },
+        "followersCount": { "type": "number" },
+        "interests": { "type": "array" },
+        "voiceCallsEnabled": { "type": "boolean" },
+        "videoCallsEnabled": { "type": "boolean" },
+        "callAvailability": { "type": "string", "enum": ["available", "busy", "offline"] },
+        "activeCallId": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "tagline",
+        "headline",
+        "subheadline",
+        "aboutMe",
+        "personalIntro",
+        "avatarUrl",
+        "coverUrl",
+        "isOnline",
+        "isVerified",
+        "is18Plus",
+        "followersCount",
+        "interests",
+        "voiceCallsEnabled",
+        "videoCallsEnabled",
+        "callAvailability",
+        "activeCallId",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Website configuration, manual UPI payment info, and subscription pricing.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "upiMerchantName": { "type": "string", "maxLength": 80 },
+        "upiQrUrl": { "type": "string", "maxLength": 2048 },
+        "trialPrice": { "type": "number" },
+        "monthlyPrice": { "type": "number" },
+        "yearlyPrice": { "type": "number" },
+        "premiumPrice": { "type": "number" },
+        "supportEmail": { "type": "string", "maxLength": 120 },
+        "contactHandle": { "type": "string", "maxLength": 100 },
+        "announcement": { "type": "string", "maxLength": 300 },
+        "allowNewRegistrations": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "siteName",
+        "upiId",
+        "upiMerchantName",
+        "upiQrUrl",
+        "monthlyPrice",
+        "yearlyPrice",
+        "supportEmail",
+        "contactHandle",
+        "announcement",
+        "allowNewRegistrations",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Explicitly granted admin accounts.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account, PII, verification flags, and subscription status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "avatarUrl": { "type": "string", "maxLength": 2048 },
+        "ageConfirmed18Plus": { "type": "boolean" },
+        "dateOfBirth": { "type": "string", "maxLength": 20 },
+        "bio": { "type": "string", "maxLength": 300 },
+        "subscriptionPlan": { "type": "string", "enum": ["none", "trial", "monthly", "yearly", "premium"] },
+        "subscriptionStatus": { "type": "string", "enum": ["inactive", "pending", "active", "expired", "revoked"] },
+        "subscriptionStartAt": { "type": "string", "format": "date-time" },
+        "subscriptionExpiresAt": { "type": "string", "format": "date-time" },
+        "isBlocked": { "type": "boolean" },
+        "emailVerified": { "type": "boolean" },
+        "phoneVerified": { "type": "boolean" },
+        "browserPushEnabled": { "type": "boolean" },
+        "privacyHideLastSeen": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phone",
+        "avatarUrl",
+        "ageConfirmed18Plus",
+        "dateOfBirth",
+        "bio",
+        "subscriptionPlan",
+        "subscriptionStatus",
+        "isBlocked",
+        "emailVerified",
+        "phoneVerified",
+        "browserPushEnabled",
+        "privacyHideLastSeen",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentRequest": {
+      "title": "PaymentRequest",
+      "description": "Manual UPI payment submission awaiting admin verification.",
+      "type": "object",
+      "properties": {
+        "paymentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "userEmail": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "plan": { "type": "string", "enum": ["trial", "monthly", "yearly", "premium"] },
+        "amount": { "type": "number" },
+        "utrNumber": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "screenshotUrl": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "paymentId",
+        "userId",
+        "userName",
+        "userEmail",
+        "plan",
+        "amount",
+        "utrNumber",
+        "screenshotUrl",
+        "status",
+        "adminNote",
+        "reviewedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UtrRegistry": {
+      "title": "UtrRegistry",
+      "description": "Unique UTR lock index preventing duplicate UTR submissions.",
+      "type": "object",
+      "properties": {
+        "paymentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["paymentId", "userId", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "One-to-one private chat thread metadata between a subscriber and creator.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "userAvatar": { "type": "string", "maxLength": 2048 },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "lastMessageType": { "type": "string", "enum": ["text", "image", "voice", "system"] },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadForCreator": { "type": "number" },
+        "unreadForUser": { "type": "number" },
+        "userTyping": { "type": "boolean" },
+        "creatorTyping": { "type": "boolean" },
+        "userLastSeen": { "type": "string", "format": "date-time" },
+        "isBlocked": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "userName",
+        "userAvatar",
+        "lastMessage",
+        "lastMessageType",
+        "lastMessageAt",
+        "unreadForCreator",
+        "unreadForUser",
+        "userTyping",
+        "creatorTyping",
+        "userLastSeen",
+        "isBlocked",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual private message inside a 1:1 conversation.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderRole": { "type": "string", "enum": ["user", "creator"] },
+        "type": { "type": "string", "enum": ["text", "image", "voice"] },
+        "text": { "type": "string", "maxLength": 2000 },
+        "mediaUrl": { "type": "string", "maxLength": 2048 },
+        "voiceDuration": { "type": "number" },
+        "isRead": { "type": "boolean" },
+        "deletedBySender": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "senderId",
+        "senderRole",
+        "type",
+        "text",
+        "mediaUrl",
+        "voiceDuration",
+        "isRead",
+        "deletedBySender",
+        "createdAt"
+      ]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "WebRTC voice or video call signaling session.",
+      "type": "object",
+      "properties": {
+        "callId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "callerAvatar": { "type": "string", "maxLength": 2048 },
+        "calleeRole": { "type": "string", "enum": ["creator"] },
+        "type": { "type": "string", "enum": ["voice", "video"] },
+        "status": { "type": "string", "enum": ["ringing", "active", "ended", "rejected", "missed"] },
+        "offerSdp": { "type": "string", "maxLength": 25000 },
+        "answerSdp": { "type": "string", "maxLength": 25000 },
+        "durationSeconds": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "callId",
+        "callerId",
+        "callerName",
+        "callerAvatar",
+        "calleeRole",
+        "type",
+        "status",
+        "offerSdp",
+        "answerSdp",
+        "durationSeconds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IceCandidate": {
+      "title": "IceCandidate",
+      "description": "WebRTC ICE candidate for peer connection negotiation.",
+      "type": "object",
+      "properties": {
+        "candidate": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "sdpMid": { "type": "string", "maxLength": 64 },
+        "sdpMLineIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["candidate", "sdpMid", "sdpMLineIndex", "createdAt"]
+    },
+    "ExclusiveContentPreview": {
+      "title": "ExclusiveContentPreview",
+      "description": "Public locked preview metadata for exclusive creator content.",
+      "type": "object",
+      "properties": {
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "enum": ["photos", "videos", "voice", "messages"] },
+        "previewTint": { "type": "string", "maxLength": 40 },
+        "previewUrl": { "type": "string", "maxLength": 2048 },
+        "requiredPlan": { "type": "string", "enum": ["any", "trial", "monthly", "yearly", "premium"] },
+        "isVisible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "contentId",
+        "title",
+        "description",
+        "category",
+        "previewTint",
+        "previewUrl",
+        "requiredPlan",
+        "isVisible",
+        "createdAt"
+      ]
+    },
+    "ExclusiveContentProtected": {
+      "title": "ExclusiveContentProtected",
+      "description": "Protected exclusive media URL and content body accessible only to active subscribers.",
+      "type": "object",
+      "properties": {
+        "mediaUrl": { "type": "string", "maxLength": 2048 },
+        "fullText": { "type": "string", "maxLength": 3000 },
+        "durationLabel": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mediaUrl", "fullText", "durationLabel", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified subscriber 5-star review and optional creator reply.",
+      "type": "object",
+      "properties": {
+        "reviewId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "verifiedSubscriber": { "type": "boolean" },
+        "approved": { "type": "boolean" },
+        "adminReply": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reviewId",
+        "userId",
+        "userName",
+        "rating",
+        "comment",
+        "verifiedSubscriber",
+        "approved",
+        "adminReply",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification targeted to a user UID or admin.",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["subscription", "payment", "message", "call", "announcement", "registration", "system"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "link": { "type": "string", "maxLength": 200 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "notificationId",
+        "recipientId",
+        "type",
+        "title",
+        "body",
+        "link",
+        "isRead",
+        "createdAt"
+      ]
+    },
+    "SupportReport": {
+      "title": "SupportReport",
+      "description": "User abuse report, impersonation alert, or contact inquiry.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterEmail": { "type": "string", "maxLength": 150 },
+        "category": { "type": "string", "enum": ["abuse", "impersonation", "payment_support", "contact", "bug"] },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reportId",
+        "reporterId",
+        "reporterEmail",
+        "category",
+        "subject",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/creatorProfile/{profileId}": {
+      "schema": { "$ref": "#/entities/CreatorProfile" },
+      "description": "Public creator profile and call settings."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Platform pricing, UPI details, and site settings."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Explicitly authorized admin users."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile, PII, and subscription entitlement."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRequest" },
+      "description": "Manual UPI payment requests awaiting admin verification."
+    },
+    "/utrRegistry/{utrCode}": {
+      "schema": { "$ref": "#/entities/UtrRegistry" },
+      "description": "Unique UTR index preventing duplicate transaction numbers."
+    },
+    "/conversations/{userId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Private 1:1 chat thread metadata per subscriber."
+    },
+    "/conversations/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages within a subscriber's private 1:1 conversation."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "WebRTC voice/video call signaling sessions."
+    },
+    "/calls/{callId}/offerCandidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidate" },
+      "description": "Caller ICE candidates for a WebRTC call."
+    },
+    "/calls/{callId}/answerCandidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidate" },
+      "description": "Creator ICE candidates for a WebRTC call."
+    },
+    "/exclusiveContent/{contentId}": {
+      "schema": { "$ref": "#/entities/ExclusiveContentPreview" },
+      "description": "Public blurred preview metadata for exclusive content."
+    },
+    "/exclusiveContent/{contentId}/protected/{docId}": {
+      "schema": { "$ref": "#/entities/ExclusiveContentProtected" },
+      "description": "Subscriber-only unlocked exclusive content media payload."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Five-star subscriber reviews with admin moderation."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "In-app notifications for subscribers and creator admin."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SupportReport" },
+      "description": "Safety reports and contact us submissions."
+    }
+  }
+}
